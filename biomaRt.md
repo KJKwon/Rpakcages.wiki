@@ -1,5 +1,7 @@
 # biomaRt Package  
 
+### Quick Start  
+
     library("biomaRt")  
  
 >Select database  
@@ -38,4 +40,24 @@
     5                                band_end                                                         Band End
 
 >Check Attributes  
->Attributes use as   
+>**Attributes use as vector of one want to retrieve(output)**  
+
+    attributes = listAttributes(ensembl)  
+    attributes[1:10,]  
+
+                                                                  name  
+    1                                                  ensembl_gene_id  
+    2                                            ensembl_transcript_id  
+    3                                               ensembl_peptide_id  
+    4                                                  ensembl_exon_id  
+    5                                                      description  
+    6                                                  chromosome_name  
+    7                                                   start_position  
+    8                                                     end_position  
+    9                                                           strand  
+    10                                                            band  
+    11                                                transcript_start      
+
+>Building biomaRt query  
+
+    results = getBM(attributes = c("refseq_mrna", "hgnc_symbol"), filters = "refseq_mrna", values = geneList, mart = mart)  
